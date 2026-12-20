@@ -1,0 +1,10 @@
+{
+  "appId": "com.bridalbloom.app",
+  "appName": "Bridal Bloom",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "backgroundColor": "#FDF8F9",
+    "allowMixedContent": false
+  }
+}

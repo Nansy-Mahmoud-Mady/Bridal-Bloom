@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Bridal Bloom" />
+  <meta name="theme-color" content="#FDF8F9" />
+  <title>Bridal Bloom</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FDF8F9',
+            card: '#FFFFFF',
+            blush: '#FCEEF2',
+            pink: {
+              soft: '#F4A6B8',
+              deep: '#E8879E',
+              light: '#FDE8EE',
+              border: '#F3DCE2'
+            },
+            matcha: {
+              DEFAULT: '#7B9E70',
+              deep: '#648859',
+              light: '#ECF3EA',
+              border: '#D5E4D0'
+            },
+            ink: {
+              DEFAULT: '#2C352B',
+              muted: '#6E7A6C',
+              subtle: '#9AA598'
+            },
+            coral: '#E07A6B'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+    body {
+      background: linear-gradient(135deg, #FCEEF2 0%, #FDF8F9 50%, #ECF3EA 100%);
+      color: #2C352B;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .app-shell {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100vh;
+      background-color: #FDF8F9;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 50px rgba(44, 53, 43, 0.08);
+      border-left: 1px solid #F3DCE2;
+      border-right: 1px solid #F3DCE2;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .grid-scroll::-webkit-scrollbar {
+      height: 5px;
+    }
+    .grid-scroll::-webkit-scrollbar-track {
+      background: #FCEEF2;
+      border-radius: 99px;
+    }
+    .grid-scroll::-webkit-scrollbar-thumb {
+      background: #F4A6B8;
+      border-radius: 99px;
+    }
+    @keyframes pop {
+      0% { transform: scale(0.92); }
+      50% { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+    .animate-pop {
+      animation: pop 0.22s ease-out;
+    }
+  </style>
+<script src="/_aistudio-iframe.js?v=b4dec409"></script>  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./pwa-192x192.png" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="sticky top-0 z-30 bg-cream/90 backdrop-blur-md px-5 pt-5 pb-3 border-b border-pink-border/70">
+      <div class="flex items-center justify-between">
+        <div>
+          <h1 class="font-serif text-3xl font-bold tracking-tight text-ink leading-none">
+            Bridal <span class="italic text-pink-deep">Bloom</span>
+          </h1>
+          <p id="header-subtitle" class="text-xs text-ink-muted mt-1 font-medium">Sunday 20 December</p>
+        </div>
+
+        <!-- Journey Progress Ring -->
+        <button onclick="switchTab('grid')" class="flex items-center gap-2.5 bg-white px-3 py-1.5 rounded-2xl border border-pink-border shadow-sm active:scale-95 transition">
+          <div class="relative w-9 h-9 flex items-center justify-center">
+            <svg class="w-9 h-9 -rotate-90" viewBox="0 0 36 36">
+              <circle cx="18" cy="18" r="14.5" fill="none" stroke="#FCEEF2" stroke-width="3.5"></circle>
+              <circle id="journey-ring" cx="18" cy="18" r="14.5" fill="none" stroke="#F4A6B8" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="91.1" stroke-dashoffset="91.1" class="transition-all duration-500"></circle>
+            </svg>
+            <span id="journey-pct" class="absolute text-[10px] font-bold text-ink">0%</span>
+          </div>
+          <div class="text-left">
+            <div class="text-[10px] uppercase tracking-wider text-ink-subtle font-semibold">My journey</div>
+            <div id="journey-days-label" class="text-xs font-bold text-matcha-deep">Day 1 of 91</div>
+          </div>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main id="app-content" class="flex-1 px-4 pt-4 pb-28 overflow-y-auto no-scrollbar">
+      <!-- Views rendered dynamically -->
+    </main>
+
+    <!-- Bottom Tab Navigation -->
+    <nav class="fixed bottom-0 w-full max-w-[430px] z-30 bg-white/95 backdrop-blur-md border-t border-pink-border px-3 py-2 pb-4">
+      <div class="grid grid-cols-4 gap-1">
+        <button onclick="switchTab('today')" id="nav-today" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
+          <span class="text-lg leading-none mb-1">🌸</span>
+          <span class="text-[11px] font-semibold">Today</span>
+        </button>
+        <button onclick="switchTab('grid')" id="nav-grid" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
+          <span class="text-lg leading-none mb-1">🗓️</span>
+          <span class="text-[11px] font-semibold">My Grid</span>
+        </button>
+        <button onclick="switchTab('plan')" id="nav-plan" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
+          <span class="text-lg leading-none mb-1">🌿</span>
+          <span class="text-[11px] font-semibold">My Plan</span>
+        </button>
+        <button onclick="switchTab('insights')" id="nav-insights" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
+          <span class="text-lg leading-none mb-1">✨</span>
+          <span class="text-[11px] font-semibold">Insights</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Weight Modal -->
+  <div id="weight-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/30 backdrop-blur-xs px-5">
+    <div class="bg-white w-full max-w-[360px] rounded-3xl p-5 border border-pink-border shadow-xl">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-serif text-2xl font-bold text-ink">Weekly Weigh-in</h3>
+        <button onclick="closeWeightModal()" class="w-8 h-8 rounded-full bg-blush text-ink-muted flex items-center justify-center text-sm font-bold">✕</button>
+      </div>
+      <p class="text-xs text-ink-muted mb-4">Log your current weight to update your journey toward 65.0 kg.</p>
+      <div class="flex items-center gap-2 bg-cream border border-pink-border rounded-2xl px-4 py-3 mb-4">
+        <input id="weight-input" type="number" step="0.1" min="40" max="200" class="w-full bg-transparent text-xl font-bold text-ink focus:outline-none" placeholder="82.0" />
+        <span class="text-sm font-semibold text-ink-muted">kg</span>
+      </div>
+      <div class="flex gap-2">
+        <button onclick="closeWeightModal()" class="flex-1 py-2.5 rounded-xl bg-blush text-ink-muted text-sm font-semibold">Cancel</button>
+        <button onclick="saveWeight()" class="flex-1 py-2.5 rounded-xl bg-matcha text-white text-sm font-semibold shadow-sm">Save Log</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Habit Editor / Add Modal -->
+  <div id="habit-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/30 backdrop-blur-xs px-5">
+    <div class="bg-white w-full max-w-[375px] rounded-3xl p-5 border border-pink-border shadow-xl max-h-[88vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-3">
+        <h3 id="habit-modal-title" class="font-serif text-2xl font-bold text-ink">Edit Habit</h3>
+        <button onclick="closeHabitModal()" class="w-8 h-8 rounded-full bg-blush text-ink-muted flex items-center justify-center text-sm font-bold">✕</button>
+      </div>
+      <div class="space-y-3 text-left">
+        <div class="grid grid-cols-4 gap-2">
+          <div>
+            <label class="block text-[11px] font-semibold text-ink-muted mb-1">Icon</label>
+            <input id="hm-icon" type="text" maxlength="4" class="w-full bg-cream border border-pink-border rounded-xl px-3 py-2 text-center text-base" placeholder="🌸" />
+          </div>
+          <div class="col-span-3">
+            <label class="block text-[11px] font-semibold text-ink-muted mb-1">Habit Name</label>
+            <input id="hm-name" type="text" class="w-full bg-cream border border-pink-border rounded-xl px-3 py-2 text-sm font-medium" placeholder="e.g. Morning stretch" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[11px] font-semibold text-ink-muted mb-1">Type</label>
+            <select id="hm-type" class="w-full bg-cream border border-pink-border rounded-xl px-3 py-2 text-xs font-semibold">
+              <option value="daily">Every day / Weekdays</option>
+              <option value="weekly">Weekly target</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-ink-muted mb-1">Frequency label</label>
+            <input id="hm-freq" type="text" class="w-full bg-cream border border-pink-border rounded-xl px-3 py-2 text-xs font-medium" placeholder="e.g. 3 times a week" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-ink-muted mb-1">Attached to (Anchor)</label>
+          <input id="hm-anchor" type="text" class="w-full bg-cream border border-pink-border rounded-xl px-3 py-2 text-xs" placeholder="Right after..." />
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-ink-muted mb-1">Replaces</label>
+          <input id="hm-replaces" type="text" class="w-full bg-cream border border-pink-border rounded-xl px-3 py-2 text-xs" placeholder="Nothing to cut, it adds to your day." />
+        </div>
+      </div>
+      <div class="flex gap-2 mt-5">
+        <button onclick="closeHabitModal()" class="flex-1 py-2.5 rounded-xl bg-blush text-ink-muted text-sm font-semibold">Cancel</button>
+        <button onclick="saveHabitModal()" class="flex-1 py-2.5 rounded-xl bg-matcha text-white text-sm font-semibold shadow-sm">Save Habit</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- 90-Day Calendar Generator (Sun Dec 20, 2026 -> Sat Mar 20, 2027) ---
+    function generateCalendarDays() {
+      const days = [];
+      const start = new Date(2026, 11, 20); // Dec 20, 2026 (Sunday)
+      const end = new Date(2027, 2, 20);    // Mar 20, 2027 (Saturday)
+      const dayLetters = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+      const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+      let cur = new Date(start);
+      let idx = 0;
+      while (cur <= end) {
+        const yyyy = cur.getFullYear();
+        const mm = String(cur.getMonth() + 1).padStart(2, '0');
+        const dd = String(cur.getDate()).padStart(2, '0');
+        days.push({
+          idx,
+          key: `${yyyy}-${mm}-${dd}`,
+          dateNum: cur.getDate(),
+          dayLetter: dayLetters[cur.getDay()],
+          dayOfWeek: cur.getDay(), // 0=Sun .. 6=Sat
+          monthLabel: `${monthNames[cur.getMonth()]} ${yyyy}`,
+          monthShort: monthNames[cur.getMonth()].slice(0, 3)
+        });
+        cur.setDate(cur.getDate() + 1);
+        idx++;
+      }
+      return days;
+    }
+
+    const ALL_DAYS = generateCalendarDays(); // 91 days
+    const TODAY_KEY = '2026-12-20';
+
+    const DEFAULT_HABITS = [
+      {
+        id: 'prayers',
+        icon: '🤲',
+        name: 'Prayers on time',
+        type: 'daily',
+        freq: 'Every day',
+        targetPerWeek: 7,
+        anchor: 'Each prayer time, as the call comes',
+        replaces: 'Nothing to cut, it adds to your day.'
+      },
+      {
+        id: 'water',
+        icon: '💧',
+        name: 'Water goal',
+        type: 'daily',
+        freq: 'Every day',
+        targetPerWeek: 7,
+        anchor: 'A glass with each meal and each break',
+        replaces: 'Nothing to cut, it adds to your day.'
+      },
+      {
+        id: 'work',
+        icon: '🎧',
+        name: 'Focused work blocks',
+        type: 'daily',
+        freq: 'Weekdays',
+        targetPerWeek: 5,
+        anchor: 'Your 3pm start and your two 15-minute breaks',
+        replaces: 'Nothing to cut, it adds to your day.'
+      },
+      {
+        id: 'no_order',
+        icon: '🍱',
+        name: 'No late-night order',
+        type: 'daily',
+        freq: 'Every day',
+        targetPerWeek: 7,
+        anchor: 'Finishing work at midnight, snack box ready',
+        replaces: 'Late-night food orders'
+      },
+      {
+        id: 'bed_1am',
+        icon: '🌙',
+        name: 'In bed by 1am',
+        type: 'daily',
+        freq: 'Every day',
+        targetPerWeek: 7,
+        anchor: 'Finishing work at midnight, then a one-hour wind-down',
+        replaces: 'Going to bed at 2 or 3am'
+      },
+      {
+        id: 'workouts',
+        icon: '💪',
+        name: 'Workouts',
+        type: 'weekly',
+        freq: '5 times a week',
+        targetPerWeek: 5,
+        anchor: 'Right after your study hour',
+        replaces: 'Jumping straight into work'
+      },
+      {
+        id: 'uxui',
+        icon: '✏️',
+        name: 'UX/UI study hour',
+        type: 'weekly',
+        freq: '4 times a week',
+        targetPerWeek: 4,
+        anchor: 'Right after breakfast and coffee',
+        replaces: 'Sleeping until 10 to 12'
+      },
+      {
+        id: 'meal_prep',
+        icon: '🥗',
+        name: 'Grocery shop and meal prep',
+        type: 'weekly',
+        freq: '1 time a week',
+        targetPerWeek: 1,
+        anchor: 'Your Saturday or Sunday',
+        replaces: 'Ordering delivery all week'
+      },
+      {
+        id: 'outing',
+        icon: '🫶',
+        name: 'Weekly outing',
+        type: 'weekly',
+        freq: '1 time a week',
+        targetPerWeek: 1,
+        anchor: 'Your day off, with your sister and her husband',
+        replaces: 'Nothing to cut, it adds to your day.'
+      },
+      {
+        id: 'ipl',
+        icon: '✨',
+        name: 'IPL session',
+        type: 'weekly',
+        freq: '1 time a week',
+        targetPerWeek: 1,
+        anchor: 'Your 45-minute lunch break',
+        replaces: 'Nothing to cut, it adds to your day.'
+      },
+      {
+        id: 'reading',
+        icon: '📖',
+        name: 'Reading',
+        type: 'weekly',
+        freq: '3 times a week',
+        targetPerWeek: 3,
+        anchor: 'One of your 15-minute work breaks',
+        replaces: 'Nothing to cut, it adds to your day.'
+      },
+      {
+        id: 'clay',
+        icon: '🎨',
+        name: 'Air dry clay',
+        type: 'weekly',
+        freq: '1 time a week',
+        targetPerWeek: 1,
+        anchor: 'An afternoon on your day off',
+        replaces: 'Nothing to cut, it adds to your day.'
+      },
+      {
+        id: 'ballet',
+        icon: '🩰',
+        name: 'Ballet',
+        type: 'weekly',
+        freq: '1 time a week',
+        targetPerWeek: 1,
+        anchor: 'Your day off',
+        replaces: 'Nothing to cut, it adds to your day.'
+      }
+    ];
+
+    // --- State Management ---
+    const STORAGE_KEY = 'bridal_bloom_pink_matcha_v1';
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return {
+        currentTab: 'today',
+        selectedDayKey: TODAY_KEY,
+        gridMonthFilter: 'ALL',
+        insightsMode: 'example', // 'example' | 'live'
+        waterGlasses: 6,
+        waterGoal: 8,
+        currentWeight: 82.0,
+        startWeight: 82.0,
+        goalWeight: 65.0,
+        weighInDone: true,
+        habits: DEFAULT_HABITS,
+        checks: {} // { '2026-12-20': { 'prayers': true, ... } }
+      };
+    }
+
+    let state = loadState();
+    let editingHabitId = null;
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    // --- Helpers ---
+    function isChecked(dayKey, habitId) {
+      return !!(state.checks[dayKey] && state.checks[dayKey][habitId]);
+    }
+
+    function toggleHabitCheck(dayKey, habitId) {
+      if (!state.checks[dayKey]) state.checks[dayKey] = {};
+      const nextVal = !state.checks[dayKey][habitId];
+      state.checks[dayKey][habitId] = nextVal;
+
+      // Sync water goal habit with water glass counter on today
+      if (dayKey === TODAY_KEY && habitId === 'water') {
+        if (nextVal && state.waterGlasses < state.waterGoal) {
+          state.waterGlasses = state.waterGoal;
+        } else if (!nextVal && state.waterGlasses >= state.waterGoal) {
+          state.waterGlasses = state.waterGoal - 1;
+        }
+      }
+
+      saveState();
+      render();
+    }
+
+    function updateWater(delta) {
+      state.waterGlasses = Math.max(0, Math.min(12, state.waterGlasses + delta));
+      if (!state.checks[TODAY_KEY]) state.checks[TODAY_KEY] = {};
+      state.checks[TODAY_KEY]['water'] = state.waterGlasses >= state.waterGoal;
+      saveState();
+      render();
+    }
+
+    function getDayScore(dayKey) {
+      // Denominator matches spec: "0 of 11" core daily/weekly target slots
+      const checksObj = state.checks[dayKey] || {};
+      const doneCount = state.habits.filter(h => checksObj[h.id]).length;
+      const total = Math.max(11, doneCount);
+      return { done: doneCount, total };
+    }
+
+    function computeJourneyStats() {
+      let totalChecks = 0;
+      let activeDays = 0;
+      ALL_DAYS.forEach(d => {
+        const obj = state.checks[d.key] || {};
+        const count = Object.values(obj).filter(Boolean).length;
+        if (count > 0) activeDays++;
+        totalChecks += count;
+      });
+      // Journey progress blends active days across 90 days & weight progress
+      const dayPct = Math.round((activeDays / ALL_DAYS.length) * 100);
+      return {
+        pct: Math.min(100, dayPct),
+        activeDays,
+        totalChecks
+      };
+    }
+
+    function getHabitStreak(habit) {
+      if (habit.type === 'daily') {
+        let streak = 0;
+        for (let i = 0; i < ALL_DAYS.length; i++) {
+          if (isChecked(ALL_DAYS[i].key, habit.id)) streak++;
+          else if (streak > 0) break;
+        }
+        return `${streak} ${streak === 1 ? 'day' : 'days'}`;
+      } else {
+        // Count weeks where targetPerWeek was met
+        let weeksMet = 0;
+        for (let w = 0; w < 13; w++) {
+          const slice = ALL_DAYS.slice(w * 7, (w + 1) * 7);
+          const count = slice.filter(d => isChecked(d.key, habit.id)).length;
+          if (count >= (habit.targetPerWeek || 1)) weeksMet++;
+        }
+        return `${weeksMet} ${weeksMet === 1 ? 'week' : 'weeks'}`;
+      }
+    }
+
+    // --- Header & Navigation Updates ---
+    function updateChrome() {
+      const journey = computeJourneyStats();
+      const ring = document.getElementById('journey-ring');
+      const circumference = 91.1;
+      const offset = circumference - (journey.pct / 100) * circumference;
+      ring.style.strokeDashoffset = offset;
+      document.getElementById('journey-pct').textContent = `${journey.pct}%`;
+      document.getElementById('journey-days-label').textContent =
+        journey.activeDays === 0 ? 'Day 1 of 91' : `${journey.activeDays} of 91 days`;
+
+      // Nav active styles
+      ['today', 'grid', 'plan', 'insights'].forEach(tab => {
+        const btn = document.getElementById(`nav-${tab}`);
+        if (state.currentTab === tab) {
+          btn.className = 'nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition bg-pink-light text-ink border border-pink-border shadow-xs';
+        } else {
+          btn.className = 'nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition text-ink-muted hover:bg-cream';
+        }
+      });
+    }
+
+    function switchTab(tab) {
+      state.currentTab = tab;
+      saveState();
+      render();
+      document.getElementById('app-content').scrollTop = 0;
+    }
+
+    // --- VIEW 1: TODAY ---
+    function renderTodayView() {
+      const score = getDayScore(TODAY_KEY);
+      const toGo = Math.max(0, state.currentWeight - state.goalWeight).toFixed(1);
+      const weightLost = Math.max(0, state.startWeight - state.currentWeight);
+      const totalToLose = Math.max(0.1, state.startWeight - state.goalWeight);
+      const weightPct = Math.min(100, Math.round((weightLost / totalToLose) * 100));
+
+      const dailyHabits = state.habits.filter(h => h.type === 'daily');
+      const weeklyHabits = state.habits.filter(h => h.type === 'weekly');
+
+      const waterDroplets = Array.from({ length: state.waterGoal }, (_, i) => {
+        const filled = i < state.waterGlasses;
+        return `<button onclick="updateWater(${filled && i === state.waterGlasses - 1 ? -1 : 1})" class="w-5 h-5 rounded-full flex items-center justify-center text-[11px] transition ${
+          filled ? 'bg-pink-soft text-white shadow-xs' : 'bg-blush text-pink-soft border border-pink-border'
+        }">💧</button>`;
+      }).join('');
+
+      return `
+        <div class="space-y-4">
+          <!-- Hero Seed Banner + Weight Progress Card -->
+          <div class="bg-gradient-to-br from-white via-blush/60 to-matcha-light/60 rounded-3xl p-4 border border-pink-border shadow-xs">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-matcha-light text-matcha-deep text-[11px] font-bold border border-matcha-border mb-1.5">
+                  🌱 Day one
+                </span>
+                <p class="text-xs text-ink leading-relaxed font-medium">
+                  Every bloom starts as a seed, so let’s plant yours today.
+                </p>
+              </div>
+              <div class="text-right shrink-0 bg-white/90 px-3 py-2 rounded-2xl border border-pink-border">
+                <div class="text-[10px] font-semibold uppercase tracking-wider text-ink-subtle">Today</div>
+                <div class="text-base font-bold text-matcha-deep">${score.done} <span class="text-xs font-medium text-ink-muted">of ${score.total}</span></div>
+              </div>
+            </div>
+
+            <!-- Weight Progress Bar -->
+            <div class="mt-3.5 pt-3 border-t border-pink-border/70">
+              <div class="flex items-center justify-between text-xs mb-1.5">
+                <span class="font-bold text-ink">${state.currentWeight.toFixed(1)} kg <span class="font-normal text-ink-muted">now</span></span>
+                <span class="text-ink-muted font-medium">goal <strong class="text-ink">${state.goalWeight} kg</strong> · <strong class="text-pink-deep">${toGo} kg to go</strong></span>
+              </div>
+              <div class="w-full h-2.5 bg-white rounded-full overflow-hidden border border-pink-border p-0.5">
+                <div class="h-full rounded-full bg-gradient-to-r from-pink-soft to-matcha transition-all duration-500" style="width: ${Math.max(4, weightPct)}%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Water & Weekly Weigh-in Split Cards -->
+          <div class="grid grid-cols-2 gap-3">
+            <!-- Water Tracker -->
+            <div class="bg-white rounded-3xl p-3.5 border border-pink-border shadow-xs flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-pink-deep">Daily</span>
+                  <span class="text-[11px] font-semibold text-ink-muted">Goal ${state.waterGoal}</span>
+                </div>
+                <h2 class="font-serif text-xl font-bold text-ink leading-tight">Water</h2>
+                <div class="text-xs font-semibold text-ink-muted mt-0.5">
+                  <span class="text-ink font-bold">${state.waterGlasses}</span> of ${state.waterGoal} glasses
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-1 my-2.5">
+                ${waterDroplets}
+              </div>
+
+              <div class="flex items-center gap-1.5">
+                <button onclick="updateWater(-1)" class="w-8 h-8 rounded-xl bg-blush text-ink font-bold text-sm active:scale-95 transition">−</button>
+                <button onclick="updateWater(1)" class="flex-1 h-8 rounded-xl bg-pink-soft text-white font-semibold text-xs shadow-xs active:scale-95 transition">+1 Glass</button>
+              </div>
+            </div>
+
+            <!-- Weekly Weigh-in -->
+            <div class="bg-white rounded-3xl p-3.5 border border-matcha-border shadow-xs flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-matcha-deep">Weekly</span>
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-matcha-light text-matcha-deep text-[10px] font-bold">
+                    ✓ Done
+                  </span>
+                </div>
+                <h2 class="font-serif text-xl font-bold text-ink leading-tight">Weigh-in</h2>
+                <p class="text-xs text-ink-muted mt-1 leading-snug">
+                  Logged this week:<br/>
+                  <strong class="text-ink text-sm">${state.currentWeight.toFixed(1)} kg</strong>
+                </p>
+              </div>
+
+              <button onclick="openWeightModal()" class="mt-3 w-full h-8 rounded-xl bg-matcha-light hover:bg-matcha text-matcha-deep hover:text-white border border-matcha-border font-semibold text-xs transition active:scale-95">
+                Update Weight
+              </button>
+            </div>
+          </div>
+
+          <!-- Every Day Habits -->
+          <section class="bg-white rounded-3xl p-4 border border-pink-border shadow-xs">
+            <div class="flex items-center justify-between mb-2.5">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-matcha-deep">Every day</span>
+                <h3 class="font-serif text-xl font-bold text-ink leading-tight">Daily Anchor Rituals</h3>
+              </div>
+              <span class="text-xs font-semibold text-ink-muted">
+                ${dailyHabits.filter(h => isChecked(TODAY_KEY, h.id)).length}/${dailyHabits.length}
+              </span>
+            </div>
+
+            <div class="space-y-2">
+              ${dailyHabits.map(h => {
+                const done = isChecked(TODAY_KEY, h.id);
+                return `
+                  <button onclick="toggleHabitCheck('${TODAY_KEY}', '${h.id}')" class="w-full flex items-center justify-between p-3 rounded-2xl border transition text-left active:scale-[0.99] ${
+                    done
+                      ? 'bg-matcha-light/80 border-matcha-border text-ink'
+                      : 'bg-cream/60 border-pink-border/80 hover:bg-blush/40 text-ink'
+                  }">
+                    <div class="flex items-center gap-3 min-w-0">
+                      <span class="text-lg shrink-0">${h.icon}</span>
+                      <div class="min-w-0">
+                        <div class="text-sm font-semibold truncate ${done ? 'line-through text-ink-muted' : 'text-ink'}">${h.name}</div>
+                        <div class="text-[11px] text-ink-muted truncate">${h.anchor}</div>
+                      </div>
+                    </div>
+                    <div class="w-6 h-6 rounded-full flex items-center justify-center shrink-0 ml-2 transition ${
+                      done ? 'bg-matcha text-white animate-pop' : 'bg-white border-2 border-pink-soft'
+                    }">
+                      ${done ? '<span class="text-xs font-bold">✓</span>' : ''}
+                    </div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </section>
+
+          <!-- Weekly Target Rituals -->
+          <section class="bg-white rounded-3xl p-4 border border-pink-border shadow-xs">
+            <div class="flex items-center justify-between mb-2.5">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-pink-deep">Once a week · Tap to log today</span>
+                <h3 class="font-serif text-xl font-bold text-ink leading-tight">Weekly Bloom Targets</h3>
+              </div>
+              <span class="text-xs font-semibold text-ink-muted">
+                ${weeklyHabits.filter(h => isChecked(TODAY_KEY, h.id)).length}/${weeklyHabits.length}
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 gap-2">
+              ${weeklyHabits.map(h => {
+                const done = isChecked(TODAY_KEY, h.id);
+                // Count total checks in week 1 (Dec 20-26)
+                const weekCount = ALL_DAYS.slice(0, 7).filter(d => isChecked(d.key, h.id)).length;
+                return `
+                  <button onclick="toggleHabitCheck('${TODAY_KEY}', '${h.id}')" class="w-full flex items-center justify-between p-3 rounded-2xl border transition text-left active:scale-[0.99] ${
+                    done
+                      ? 'bg-pink-light/80 border-pink-soft text-ink'
+                      : 'bg-cream/60 border-pink-border/80 hover:bg-blush/40 text-ink'
+                  }">
+                    <div class="flex items-center gap-3 min-w-0">
+                      <span class="text-lg shrink-0">${h.icon}</span>
+                      <div class="min-w-0">
+                        <div class="text-sm font-semibold truncate text-ink">${h.name}</div>
+                        <div class="text-[11px] text-ink-muted">${h.freq} · <span class="text-pink-deep font-semibold">${weekCount}/${h.targetPerWeek} this wk</span></div>
+                      </div>
+                    </div>
+                    <div class="w-6 h-6 rounded-lg flex items-center justify-center shrink-0 ml-2 transition ${
+                      done ? 'bg-pink-deep text-white animate-pop' : 'bg-white border-2 border-matcha-border'
+                    }">
+                      ${done ? '<span class="text-xs font-bold">✓</span>' : ''}
+                    </div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    // --- VIEW 2: MY GRID (90-Day Habit Matrix) ---
+    function setGridMonthFilter(month) {
+      state.gridMonthFilter = month;
+      saveState();
+      render();
+    }
+
+    function renderGridView() {
+      const months = ['ALL', 'December 2026', 'January 2027', 'February 2027', 'March 2027'];
+      const filteredDays = state.gridMonthFilter === 'ALL'
+        ? ALL_DAYS
+        : ALL_DAYS.filter(d => d.monthLabel === state.gridMonthFilter);
+
+      return `
+        <div class="space-y-3.5">
+          <div class="bg-white rounded-3xl p-4 border border-pink-border shadow-xs">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-matcha-deep">Next three months</span>
+            <h2 class="font-serif text-2xl font-bold text-ink leading-tight">My grid</h2>
+            <p class="text-xs text-ink-muted mt-0.5">Tap a day to mark it done. Weeks run Saturday to Friday.</p>
+
+            <!-- Month Filter Pills -->
+            <div class="flex gap-1.5 overflow-x-auto no-scrollbar mt-3 pb-1">
+              ${months.map(m => {
+                const active = state.gridMonthFilter === m;
+                const label = m === 'ALL' ? 'All 91 Days' : m.replace(' 202', ' ’2');
+                return `
+                  <button onclick="setGridMonthFilter('${m}')" class="px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition ${
+                    active
+                      ? 'bg-matcha text-white shadow-xs'
+                      : 'bg-cream text-ink-muted border border-pink-border hover:bg-blush'
+                  }">
+                    ${label}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Legend -->
+          <div class="flex items-center justify-between px-2 text-[11px] text-ink-muted font-medium">
+            <div class="flex items-center gap-3">
+              <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-xs bg-matcha inline-block"></span> Daily done</span>
+              <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-xs bg-pink-soft inline-block"></span> Weekly done</span>
+            </div>
+            <span>Scroll sideways →</span>
+          </div>
+
+          <!-- Sticky Matrix Table -->
+          <div class="bg-white rounded-3xl border border-pink-border shadow-xs overflow-hidden">
+            <div class="overflow-x-auto grid-scroll">
+              <table class="border-collapse text-left">
+                <thead>
+                  <tr class="bg-cream border-b border-pink-border">
+                    <th class="sticky left-0 z-20 bg-cream px-3 py-2.5 text-[11px] font-bold uppercase tracking-wider text-ink-muted border-r border-pink-border min-w-[142px]">
+                      Habit
+                    </th>
+                    ${filteredDays.map(d => {
+                      const isSat = d.dayOfWeek === 6; // Saturday starts a new week
+                      const isToday = d.key === TODAY_KEY;
+                      return `
+                        <th class="px-1 py-2 text-center min-w-[30px] ${isSat && d.idx !== 0 ? 'border-l-2 border-pink-soft/70' : 'border-l border-pink-border/40'} ${isToday ? 'bg-pink-light/70' : ''}">
+                          <div class="text-[9px] font-semibold ${isSat ? 'text-pink-deep' : 'text-ink-subtle'}">${d.dayLetter}</div>
+                          <div class="text-[11px] font-bold ${isToday ? 'text-pink-deep underline' : 'text-ink'}">${d.dateNum}</div>
+                        </th>
+                      `;
+                    }).join('')}
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- Group Header: Every day -->
+                  <tr class="bg-matcha-light/50">
+                    <td colspan="${filteredDays.length + 1}" class="sticky left-0 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-matcha-deep">
+                      Every day
+                    </td>
+                  </tr>
+                  ${state.habits.filter(h => h.type === 'daily').map(h => `
+                    <tr class="border-b border-pink-border/40">
+                      <td class="sticky left-0 z-10 bg-white px-3 py-2 text-xs font-semibold text-ink border-r border-pink-border whitespace-nowrap">
+                        <span class="mr-1">${h.icon}</span>${h.name}
+                      </td>
+                      ${filteredDays.map(d => {
+                        const checked = isChecked(d.key, h.id);
+                        const isSat = d.dayOfWeek === 6;
+                        return `
+                          <td class="p-1 text-center ${isSat && d.idx !== 0 ? 'border-l-2 border-pink-soft/70' : 'border-l border-pink-border/30'}">
+                            <button onclick="toggleHabitCheck('${d.key}', '${h.id}')" class="w-6 h-6 rounded-md flex items-center justify-center mx-auto transition active:scale-90 ${
+                              checked
+                                ? 'bg-matcha text-white shadow-2xs'
+                                : 'bg-cream hover:bg-matcha-light border border-pink-border/70'
+                            }">
+                              ${checked ? '<span class="text-[10px] font-bold">✓</span>' : ''}
+                            </button>
+                          </td>
+                        `;
+                      }).join('')}
+                    </tr>
+                  `).join('')}
+
+                  <!-- Group Header: Once a week -->
+                  <tr class="bg-pink-light/60">
+                    <td colspan="${filteredDays.length + 1}" class="sticky left-0 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-pink-deep">
+                      Once a week · Tap a box to pick the days
+                    </td>
+                  </tr>
+                  ${state.habits.filter(h => h.type === 'weekly').map(h => `
+                    <tr class="border-b border-pink-border/40">
+                      <td class="sticky left-0 z-10 bg-white px-3 py-2 text-xs font-semibold text-ink border-r border-pink-border whitespace-nowrap">
+                        <span class="mr-1">${h.icon}</span>${h.name}
+                      </td>
+                      ${filteredDays.map(d => {
+                        const checked = isChecked(d.key, h.id);
+                        const isSat = d.dayOfWeek === 6;
+                        return `
+                          <td class="p-1 text-center ${isSat && d.idx !== 0 ? 'border-l-2 border-pink-soft/70' : 'border-l border-pink-border/30'}">
+                            <button onclick="toggleHabitCheck('${d.key}', '${h.id}')" class="w-6 h-6 rounded-md flex items-center justify-center mx-auto transition active:scale-90 ${
+                              checked
+                                ? 'bg-pink-deep text-white shadow-2xs'
+                                : 'bg-cream hover:bg-pink-light border border-pink-border/70'
+                            }">
+                              ${checked ? '<span class="text-[10px] font-bold">✓</span>' : ''}
+                            </button>
+                          </td>
+                        `;
+                      }).join('')}
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- VIEW 3: MY PLAN (Habit Stacking & Anchors) ---
+    function renderPlanView() {
+      return `
+        <div class="space-y-3.5">
+          <div class="bg-white rounded-3xl p-4 border border-pink-border shadow-xs flex items-center justify-between">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-pink-deep">The plan</span>
+              <h2 class="font-serif text-2xl font-bold text-ink leading-tight">My habits</h2>
+              <p class="text-xs text-ink-muted mt-0.5">${state.habits.length} habit stacks anchored to your day</p>
+            </div>
+            <button onclick="openAddHabitModal()" class="px-3.5 py-2 rounded-2xl bg-matcha text-white text-xs font-bold shadow-xs active:scale-95 transition">
+              + Add Habit
+            </button>
+          </div>
+
+          <div class="space-y-3">
+            ${state.habits.map(h => {
+              const streakText = getHabitStreak(h);
+              const isDaily = h.type === 'daily';
+              return `
+                <div class="bg-white rounded-3xl p-4 border ${isDaily ? 'border-matcha-border' : 'border-pink-border'} shadow-xs">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="flex items-center gap-2.5">
+                      <span class="w-10 h-10 rounded-2xl ${isDaily ? 'bg-matcha-light' : 'bg-pink-light'} flex items-center justify-center text-xl shrink-0">
+                        ${h.icon}
+                      </span>
+                      <div>
+                        <h3 class="text-sm font-bold text-ink">${h.name}</h3>
+                        <div class="flex items-center gap-2 mt-0.5">
+                          <span class="text-[11px] font-medium text-ink-muted">${h.freq}</span>
+                          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                            isDaily ? 'bg-matcha-light text-matcha-deep' : 'bg-pink-light text-pink-deep'
+                          }">
+                            🔥 ${streakText}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                    <button onclick="openEditHabitModal('${h.id}')" class="px-2.5 py-1 rounded-xl bg-cream hover:bg-blush text-[11px] font-semibold text-ink-muted border border-pink-border">
+                      Edit
+                    </button>
+                  </div>
+
+                  <div class="mt-3 pt-3 border-t border-pink-border/60 space-y-1.5 text-xs">
+                    <div class="flex items-start gap-1.5">
+                      <span class="font-bold text-matcha-deep shrink-0">Attached to:</span>
+                      <span class="text-ink">${h.anchor}</span>
+                    </div>
+                    <div class="flex items-start gap-1.5">
+                      <span class="font-bold text-pink-deep shrink-0">Replaces:</span>
+                      <span class="text-ink-muted">${h.replaces}</span>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // --- VIEW 4: INSIGHTS (Still Blooming) ---
+    function setInsightsMode(mode) {
+      state.insightsMode = mode;
+      saveState();
+      render();
+    }
+
+    function renderInsightsView() {
+      const journey = computeJourneyStats();
+      const daysLogged = Math.min(7, journey.activeDays);
+      const isLive = state.insightsMode === 'live' && journey.activeDays > 0;
+
+      // Example data directly from Bridal Bloom.md specification
+      let keepHabits = [
+        { icon: '🤲', name: 'Prayers on time', pct: 93 },
+        { icon: '💧', name: 'Water goal', pct: 86 },
+        { icon: '🎧', name: 'Focused work blocks', pct: 80 }
+      ];
+      let dropHabits = [
+        { icon: '📖', name: 'Reading', pct: 35 },
+        { icon: '✏️', name: 'UX/UI study hour', pct: 50 },
+        { icon: '🍱', name: 'No late-night order', pct: 57 }
+      ];
+
+      if (isLive) {
+        const ranked = state.habits.map(h => {
+          const count = ALL_DAYS.filter(d => isChecked(d.key, h.id)).length;
+          const pct = Math.min(100, Math.round((count / Math.max(1, journey.activeDays)) * 100));
+          return { icon: h.icon, name: h.name, pct };
+        }).sort((a, b) => b.pct - a.pct);
+
+        keepHabits = ranked.slice(0, 3);
+        dropHabits = ranked.slice(-3).reverse();
+      }
+
+      const weekBars = [
+        { day: 'Sat', pct: 85, note: '' },
+        { day: 'Sun', pct: 70, note: 'Bed' },
+        { day: 'Mon', pct: 78, note: '' },
+        { day: 'Tue', pct: 82, note: '' },
+        { day: 'Wed', pct: 74, note: 'No order' },
+        { day: 'Thu', pct: 45, note: 'Reading · Study · Bed', weak: true },
+        { day: 'Fri', pct: 62, note: 'No order' }
+      ];
+
+      return `
+        <div class="space-y-4">
+          <!-- Still Blooming Banner -->
+          <div class="bg-gradient-to-br from-pink-light via-white to-matcha-light rounded-3xl p-4 border border-pink-border shadow-xs">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white text-pink-deep text-[11px] font-bold border border-pink-border">
+                🌷 Still blooming
+              </span>
+              <span class="text-xs font-bold text-matcha-deep">Day ${daysLogged} of 7</span>
+            </div>
+            <p class="text-xs text-ink leading-relaxed font-medium">
+              <strong>Your patterns need about a week of check-ins.</strong> You’re on day ${daysLogged} of 7, so keep ticking. There’s no pressure, every tick counts. This is a peek at what you’ll see here.
+            </p>
+
+            <!-- Example vs Live Switcher -->
+            <div class="mt-3 pt-2.5 border-t border-pink-border/70 flex items-center justify-between">
+              <span class="text-[11px] font-semibold text-ink-muted">Previewing:</span>
+              <div class="inline-flex bg-white p-0.5 rounded-xl border border-pink-border">
+                <button onclick="setInsightsMode('example')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${
+                  !isLive ? 'bg-pink-soft text-white' : 'text-ink-muted'
+                }">Example</button>
+                <button onclick="setInsightsMode('live')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${
+                  isLive ? 'bg-matcha text-white' : 'text-ink-muted'
+                }">Live Data</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Habits I Keep -->
+          <section class="bg-white rounded-3xl p-4 border border-matcha-border shadow-xs">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-matcha-deep">The ones I protect</span>
+            <h2 class="font-serif text-xl font-bold text-ink mb-3">Habits I keep</h2>
+            <div class="space-y-3">
+              ${keepHabits.map(item => `
+                <div>
+                  <div class="flex items-center justify-between text-xs font-semibold mb-1">
+                    <span>${item.icon} ${item.name}</span>
+                    <span class="text-matcha-deep font-bold">${item.pct}%</span>
+                  </div>
+                  <div class="w-full h-2 bg-matcha-light rounded-full overflow-hidden">
+                    <div class="h-full bg-matcha rounded-full" style="width: ${item.pct}%"></div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+
+          <!-- Habits I Drop -->
+          <section class="bg-white rounded-3xl p-4 border border-pink-border shadow-xs">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-pink-deep">The ones I miss most</span>
+            <h2 class="font-serif text-xl font-bold text-ink mb-3">Habits I drop</h2>
+            <div class="space-y-3">
+              ${dropHabits.map(item => `
+                <div>
+                  <div class="flex items-center justify-between text-xs font-semibold mb-1">
+                    <span>${item.icon} ${item.name}</span>
+                    <span class="text-pink-deep font-bold">${item.pct}%</span>
+                  </div>
+                  <div class="w-full h-2 bg-pink-light rounded-full overflow-hidden">
+                    <div class="h-full bg-pink-soft rounded-full" style="width: ${item.pct}%"></div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+
+          <!-- My Days of the Week -->
+          <section class="bg-white rounded-3xl p-4 border border-pink-border shadow-xs">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-ink-subtle">When I drop them</span>
+            <h2 class="font-serif text-xl font-bold text-ink">My days of the week</h2>
+            <p class="text-[11px] text-ink-muted mb-4">How much I get done each day. Coral marks the weakest.</p>
+
+            <div class="grid grid-cols-7 gap-1.5 items-end h-36 pt-4 px-1">
+              ${weekBars.map(b => `
+                <div class="flex flex-col items-center h-full justify-end">
+                  <span class="text-[10px] font-bold mb-1 ${b.weak ? 'text-coral' : 'text-ink-muted'}">${b.pct}%</span>
+                  <div class="w-full max-w-[26px] rounded-t-xl transition-all ${
+                    b.weak ? 'bg-coral' : 'bg-matcha'
+                  }" style="height: ${b.pct}%"></div>
+                  <span class="text-[11px] font-bold mt-1.5 ${b.weak ? 'text-coral' : 'text-ink'}">${b.day}</span>
+                </div>
+              `).join('')}
+            </div>
+
+            <!-- Missed habit tags below chart -->
+            <div class="mt-3 pt-2.5 border-t border-pink-border/60 flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded-full bg-cream text-[10px] font-medium text-ink-muted border border-pink-border">Sun: Bed</span>
+              <span class="px-2 py-0.5 rounded-full bg-cream text-[10px] font-medium text-ink-muted border border-pink-border">Wed: No order</span>
+              <span class="px-2 py-0.5 rounded-full bg-coral/15 text-[10px] font-bold text-coral border border-coral/30">Thu: Reading, Study, Bed</span>
+              <span class="px-2 py-0.5 rounded-full bg-cream text-[10px] font-medium text-ink-muted border border-pink-border">Fri: No order</span>
+            </div>
+          </section>
+
+          <!-- Do I Come Back? -->
+          <section class="bg-white rounded-3xl p-4 border border-matcha-border shadow-xs">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-matcha-deep">After a missed day</span>
+            <h2 class="font-serif text-xl font-bold text-ink mb-2.5">Do I come back?</h2>
+
+            <div class="w-full h-4 rounded-full overflow-hidden flex bg-blush mb-2">
+              <div class="bg-matcha h-full" style="width: 70%"></div>
+              <div class="bg-pink-soft h-full" style="width: 30%"></div>
+            </div>
+            <div class="flex items-center justify-between text-xs font-bold mb-2">
+              <span class="text-matcha-deep">Back next day 70%</span>
+              <span class="text-pink-deep">Paused 30%</span>
+            </div>
+            <p class="text-xs text-ink-muted leading-relaxed">
+              You usually come right back after a missed day. That’s a real strength.
+            </p>
+          </section>
+
+          <!-- Friendly Suggestions -->
+          <section class="bg-gradient-to-br from-matcha-light/70 to-pink-light/70 rounded-3xl p-4 border border-pink-border shadow-xs">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-pink-deep">Little ideas</span>
+            <h2 class="font-serif text-xl font-bold text-ink mb-2.5">Friendly suggestions</h2>
+            <ul class="space-y-2 text-xs text-ink leading-relaxed">
+              <li class="bg-white/85 p-3 rounded-2xl border border-pink-border/80 flex gap-2.5">
+                <span class="text-base">📖</span>
+                <span>You miss reading on Thursdays. Try attaching it to a 15-minute break that day.</span>
+              </li>
+              <li class="bg-white/85 p-3 rounded-2xl border border-matcha-border/80 flex gap-2.5">
+                <span class="text-base">💧</span>
+                <span>You’ve done your water goal every day for 3 weeks. Ready to level it up?</span>
+              </li>
+              <li class="bg-white/85 p-3 rounded-2xl border border-pink-border/80 flex gap-2.5">
+                <span class="text-base">🌸</span>
+                <span>You bounce back after a missed day 7 times out of 10. That is your superpower.</span>
+              </li>
+            </ul>
+          </section>
+        </div>
+      `;
+    }
+
+    // --- Modals ---
+    function openWeightModal() {
+      document.getElementById('weight-input').value = state.currentWeight.toFixed(1);
+      const m = document.getElementById('weight-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeWeightModal() {
+      const m = document.getElementById('weight-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function saveWeight() {
+      const val = parseFloat(document.getElementById('weight-input').value);
+      if (!isNaN(val) && val > 30 && val < 250) {
+        state.currentWeight = val;
+        state.weighInDone = true;
+        saveState();
+        render();
+      }
+      closeWeightModal();
+    }
+
+    function openAddHabitModal() {
+      editingHabitId = null;
+      document.getElementById('habit-modal-title').textContent = 'New Habit Stack';
+      document.getElementById('hm-icon').value = '🌸';
+      document.getElementById('hm-name').value = '';
+      document.getElementById('hm-type').value = 'weekly';
+      document.getElementById('hm-freq').value = '2 times a week';
+      document.getElementById('hm-anchor').value = '';
+      document.getElementById('hm-replaces').value = 'Nothing to cut, it adds to your day.';
+      const m = document.getElementById('habit-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function openEditHabitModal(id) {
+      const h = state.habits.find(item => item.id === id);
+      if (!h) return;
+      editingHabitId = id;
+      document.getElementById('habit-modal-title').textContent = 'Edit Habit Stack';
+      document.getElementById('hm-icon').value = h.icon;
+      document.getElementById('hm-name').value = h.name;
+      document.getElementById('hm-type').value = h.type;
+      document.getElementById('hm-freq').value = h.freq;
+      document.getElementById('hm-anchor').value = h.anchor;
+      document.getElementById('hm-replaces').value = h.replaces;
+      const m = document.getElementById('habit-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeHabitModal() {
+      const m = document.getElementById('habit-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function saveHabitModal() {
+      const icon = document.getElementById('hm-icon').value.trim() || '🌸';
+      const name = document.getElementById('hm-name').value.trim();
+      const type = document.getElementById('hm-type').value;
+      const freq = document.getElementById('hm-freq').value.trim() || (type === 'daily' ? 'Every day' : '1 time a week');
+      const anchor = document.getElementById('hm-anchor').value.trim() || 'Daily routine';
+      const replaces = document.getElementById('hm-replaces').value.trim() || 'Nothing to cut, it adds to your day.';
+
+      if (!name) return;
+
+      if (editingHabitId) {
+        const idx = state.habits.findIndex(h => h.id === editingHabitId);
+        if (idx !== -1) {
+          state.habits[idx] = { ...state.habits[idx], icon, name, type, freq, anchor, replaces };
+        }
+      } else {
+        state.habits.push({
+          id: 'custom_' + Date.now(),
+          icon,
+          name,
+          type,
+          freq,
+          targetPerWeek: type === 'daily' ? 7 : 1,
+          anchor,
+          replaces
+        });
+      }
+
+      saveState();
+      closeHabitModal();
+      render();
+    }
+
+    // --- Main Render ---
+    function render() {
+      updateChrome();
+      const container = document.getElementById('app-content');
+      if (state.currentTab === 'today') {
+        container.innerHTML = renderTodayView();
+      } else if (state.currentTab === 'grid') {
+        container.innerHTML = renderGridView();
+      } else if (state.currentTab === 'plan') {
+        container.innerHTML = renderPlanView();
+      } else if (state.currentTab === 'insights') {
+        container.innerHTML = renderInsightsView();
+      }
+    }
+
+    render();
+  </script>
+</body>
+</html>
